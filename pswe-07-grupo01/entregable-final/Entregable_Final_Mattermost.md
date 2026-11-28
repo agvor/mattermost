@@ -304,9 +304,19 @@ La figura 5 muestra lo incorporado desde el segundo avance. DT-02 añadió la de
 
 DT-04 se validó el 28 de noviembre en `57e05f427ea81eecea83093b3dbcd8e4e85d0c6c`. Pasaron 10 pruebas de Playwright en Chromium (7 funcionales y 3 de preparación) y 384 pruebas de regresión en 12 suites. La validación integrada comprobó vista previa, publicación, edición, foco y teclado, el árbol de accesibilidad de Chromium y el estado inicial independiente para otro lector. [Código entregado](https://github.com/agvor/mattermost/tree/57e05f427ea81eecea83093b3dbcd8e4e85d0c6c) · [Validación y captura](https://github.com/agvor/mattermost/issues/17#issuecomment-7244387287) · [Pruebas y limitaciones](DT-04/README.md).
 
-![Vista del lector con una sección cerrada y otra abierta](DT-04/validacion-integrada.png)
+### 7.1. Antes y después de las mejoras
 
-*Figura 6. Vista del lector en la versión integrada de DT-04.*
+| Antes | Después |
+|---|---|
+| ![Lista de miembros con búsqueda y sin etiquetas de rol](../evidencia-base/issue-37406/capturas/01-member-view-members.png) | ![Lista con el filtro Admins y etiquetas Team Admin y System Admin](../evidencia-incremento1/issue-37406/capturas/02-miembro-filtro-admins.png) |
+
+*Figura 6. Lista de miembros. La vista incorpora el filtro Admins y las etiquetas de rol.*
+
+| Antes | Después |
+|---|---|
+| ![Vista del lector con las etiquetas de la sección y su contenido como texto](../evidencia-base/issue-38480/capturas/04-reader-view.png) | ![Vista del lector con una sección cerrada y otra abierta](DT-04/validacion-integrada.png) |
+
+*Figura 7. Vista del lector. Las etiquetas literales dan paso a un resumen desplegable, cerrado por defecto o abierto con `open`.*
 
 ## 8. Riesgos
 

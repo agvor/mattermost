@@ -79,6 +79,21 @@ function Para(paragraph)
   end
 end
 
+-- Encuadrar las capturas comparativas en el PDF según su tamaño natural.
+local comparison_trim = {
+  ['01-member-view-members.png'] = '296bp 31bp 210bp 24bp',
+  ['02-miembro-filtro-admins.png'] = '9bp 22bp 11bp 0bp',
+  ['04-reader-view.png'] = '11bp 315bp 351bp 45bp',
+  ['validacion-integrada.png'] = '294bp 132bp 296bp 466bp'
+}
+
+function Image(img)
+  local trim = comparison_trim[pandoc.path.filename(img.src)]
+  if FORMAT:match('latex') and trim then
+    return pandoc.RawInline('latex', '\\raisebox{-\\height}{\\includegraphics[width=\\linewidth,trim=' .. trim .. ',clip]{\\detokenize{' .. img.src .. '}}}')
+  end
+end
+
 -- Encuadre de los PNG actuales, en puntos de su tamaño original (izq., abajo,
 -- der., arriba). El PDF recorta los márgenes de los C4; el pie conserva el nivel, el nombre y el alcance de cada vista.
 -- Las imágenes y las fuentes Mermaid originales permanecen completas.
