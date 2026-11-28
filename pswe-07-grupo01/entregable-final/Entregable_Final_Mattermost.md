@@ -9,11 +9,11 @@
 
 ## 1. Contexto y alcance
 
-Este documento complementa el [entregable 2 del 9 de noviembre](https://github.com/agvor/mattermost/blob/f7d598238b/pswe-07-grupo01/entregable02/Entregable_2_Mattermost.md) y actualiza el avance, la evidencia, los riesgos, los costos y las métricas. El propósito del proyecto fue implementar dos mejoras de Mattermost y evaluar el proceso de trabajo del equipo con evidencia [1, 2].
+Este documento complementa el [entregable 2 del 9 de noviembre](https://github.com/agvor/mattermost/blob/master/pswe-07-grupo01/entregable02/Entregable_2_Mattermost.md) y actualiza el avance, la evidencia, los riesgos, los costos y las métricas. El propósito del proyecto fue implementar dos mejoras de Mattermost y evaluar el proceso de trabajo del equipo con evidencia [1, 2].
 
-El incremento 1 corresponde a #37406: identificación y filtro de Team Admins. El incremento 2 corresponde a #38480: secciones desplegables en mensajes web. Ambos incrementos quedaron validados y entregados en el fork del grupo. La evaluación de [G-03](https://github.com/agvor/mattermost/issues/8) propuso reducir las esperas de traspaso entre roles. El resultado del acuerdo se analiza en la sección 6.2.
+El incremento 1 corresponde a #37406: identificación y filtro de Team Admins. El incremento 2 corresponde a #38480: secciones desplegables en mensajes web. Ambos incrementos quedaron integrados, validados y entregados en el fork del grupo al 28 de noviembre. La evaluación de [G-03](https://github.com/agvor/mattermost/issues/8) propuso reducir las esperas de traspaso entre roles. El resultado del acuerdo se analiza en la sección 6.2.
 
-La base funcional es Mattermost Team Edition `12.0.0-dev`, commit `53211e45b6e63e99a5cc64d1ce1b344e3b64cc51`, en el [fork del grupo](https://github.com/agvor/mattermost). Las referencias de trabajo son la [guía de ambiente](https://github.com/agvor/mattermost/blob/master/pswe-07-grupo01/SETUP_MATTERMOST.md), la evidencia inicial de [#37406](https://github.com/agvor/mattermost/blob/master/pswe-07-grupo01/evidencia-base/issue-37406/README.md) y [#38480](https://github.com/agvor/mattermost/blob/master/pswe-07-grupo01/evidencia-base/issue-38480/README.md), y los criterios TA-01 a TA-03, DT-01 a DT-04 y RG-01 del primer avance [6].
+La base funcional es Mattermost Team Edition `12.0.0-dev`, commit `53211e45b6e63e99a5cc64d1ce1b344e3b64cc51`, en el [fork del grupo](https://github.com/agvor/mattermost/tree/master). Las referencias de trabajo son la [guía de ambiente](https://github.com/agvor/mattermost/blob/master/pswe-07-grupo01/SETUP_MATTERMOST.md), la evidencia inicial de [#37406](https://github.com/agvor/mattermost/blob/master/pswe-07-grupo01/evidencia-base/issue-37406/README.md) y [#38480](https://github.com/agvor/mattermost/blob/master/pswe-07-grupo01/evidencia-base/issue-38480/README.md), y los criterios TA-01 a TA-03, DT-01 a DT-04 y RG-01 del primer avance [6].
 
 ## 2. Historias, tareas y responsables
 
@@ -142,7 +142,7 @@ La rama de integración es `master` del fork del grupo. La estrategia usa ramas 
 
 Los PR se dirigen a `master` del mismo fork, siguen la plantilla del repositorio y enlazan la tarea, sus criterios, las pruebas y la evidencia. La integración requiere revisión aprobada, controles exitosos y validación del resultado. Después se comprueba la versión integrada y se elimina la rama de la tarea. Los enlaces al PR y a sus commits permanecen en la incidencia.
 
-En G-02 se adaptaron los controles aplicables de los flujos de [webapp](https://github.com/agvor/mattermost/blob/master/.github/workflows/webapp-ci.yml) y [servidor](https://github.com/agvor/mattermost/blob/master/.github/workflows/server-ci.yml), mediante el [PR #20](https://github.com/agvor/mattermost/pull/20) y el workflow `pswe07-ci.yml`. Los controles se seleccionan por componentes modificados y sus dependencias; los servicios de publicación y las integraciones propias del repositorio oficial quedan fuera del alcance académico. Los controles se ejecutan en PR a `master`, al integrar y manualmente, con resultados identificados por SHA. La [guía CI/CD](../github/CI_CD.md) detalla comandos, artefactos, despliegue y recuperación. La sección 7 resume la evidencia y sus limitaciones.
+En G-02 se adaptaron los controles aplicables de los flujos de [webapp](https://github.com/agvor/mattermost/blob/master/.github/workflows/webapp-ci.yml) y [servidor](https://github.com/agvor/mattermost/blob/master/.github/workflows/server-ci.yml), mediante el [PR #20](https://github.com/agvor/mattermost/pull/20) y el workflow `pswe07-ci.yml`. Los controles se seleccionan por componentes modificados y sus dependencias; los servicios de publicación y las integraciones propias del repositorio oficial quedan fuera del alcance académico. Los controles se ejecutan en PR a `master`, al integrar y manualmente, con resultados identificados por SHA. La [guía CI/CD](https://github.com/agvor/mattermost/blob/master/pswe-07-grupo01/github/CI_CD.md) detalla comandos, artefactos, despliegue y recuperación. La sección 7 resume la evidencia y sus limitaciones.
 
 *Tabla 5. Verificaciones mínimas de integración y pruebas según el tipo de cambio.*
 
@@ -184,7 +184,7 @@ El Gantt conserva las ventanas de calendario de la línea base, los responsables
 
 *Figura 2. Gantt de tareas, responsables, esfuerzo estimado, dependencias e hitos del proyecto.*
 
-Fuente editable: [plan-gantt.tex](plan-gantt.tex).
+La fuente editable `plan-gantt.tex` acompaña al informe en la carpeta del entregable final.
 
 *Tabla 7. Distribución semanal de la línea base, en horas-persona; no representa horas ejecutadas.*
 
@@ -216,14 +216,14 @@ La preparación del proceso terminó después de lo previsto y TA-04 se entregó
 
 ### 5.2. Avance del 9 al 28 de noviembre
 
-Se completaron las cuatro tareas de DT con los responsables de la tabla 3. Las fechas planificadas corresponden a las ventanas del Gantt.
+Se entregaron las cuatro tareas de DT. Los responsables figuran en la tabla 3 y las fechas planificadas corresponden a las ventanas del Gantt.
 
 - **DT-01, José.** Plan del 9 al 10 de noviembre. Se entregó el 16 con la sintaxis y los casos de aceptación acordados. [PR #26](https://github.com/agvor/mattermost/pull/26).
 - **DT-02, José.** Plan del 11 al 18. Se entregó el 23 con la implementación y las pruebas del analizador y del componente. [PR #28](https://github.com/agvor/mattermost/pull/28).
 - **DT-03, José.** Plan del 19 al 23. Se entregó el 23 con la integración de vista previa, publicación y edición. [PR #29](https://github.com/agvor/mattermost/pull/29).
-- **DT-04, Juan Ignacio.** Plan del 24 al 25. Se validó y entregó el 28 con las pruebas E2E, la regresión y la evidencia sobre la versión integrada. [PR #30](https://github.com/agvor/mattermost/pull/30) · [Validación de DT-04](https://github.com/agvor/mattermost/issues/17#issuecomment-7244387287).
+- **DT-04, Juan Ignacio.** Plan del 24 al 25. Se entregó el 28 de noviembre con la prueba E2E integrada y la evidencia de validación sobre `master`. [PR #30](https://github.com/agvor/mattermost/pull/30) · [Aprobación técnica](https://github.com/agvor/mattermost/issues/17#issuecomment-7244387287).
 
-Al corte se entregaron las 12 tareas del plan. DT-01, DT-02 y DT-04 se entregaron 6, 5 y 3 días naturales después de sus fechas objetivo, respectivamente. DT-03 se adelantó sobre los cambios de DT-02 para llegar a su fecha objetivo. Se mantuvo el hito de entrega y demostración del 30 de noviembre.
+Al corte se entregaron las 12 tareas del plan. DT-01, DT-02 y DT-04 se entregaron 6, 5 y 3 días naturales después de sus fechas objetivo, respectivamente. DT-03 se adelantó sobre los cambios de DT-02 para llegar a su fecha objetivo. La consolidación del informe y la preparación de la demostración corresponden al bloque de cierre del Gantt. El hito de entrega y demostración está previsto para el 30 de noviembre.
 
 ## 6. Métricas del proceso
 
@@ -260,25 +260,26 @@ El acuerdo contemplaba registrar el inicio de las comprobaciones para medir la e
 
 ### 6.2. Resultados del incremento 2 al 28 de noviembre
 
-- **Lead time.** Mediana de 4,71 días hábiles en 4 tareas, frente a 3,07 en TA. DT cumplió la meta de 5 días o menos.
+
+- **Lead time.** Mediana de 4,71 días hábiles en las 4 tareas entregadas de DT, frente a 3,07 en las 4 de TA. DT cumple la meta de 5 días o menos.
 - **Espera de revisión.** 3 de 4 tareas (75 %) iniciaron revisión en dos días hábiles o menos, frente a 4 de 4 en TA. DT quedó por debajo de la meta del 80 %. El resultado también fue 3 de 4 para el plazo de un día del acuerdo de G-03.
-- **Primera validación.** Se aceptaron 4 de 4 tareas de DT en la primera validación, igual que en TA. Ambos incrementos cumplieron la meta del 80 %.
+- **Primera validación.** Se aceptaron 4 de 4 tareas en la primera validación tanto en DT como en TA. Ambos incrementos cumplen la meta del 80 %.
 
-Para DT-04 se tomó la aprobación de la versión integrada como fecha de entrega para el cálculo. Desde Lista para iniciar hasta la aprobación transcurrieron 4,56 días hábiles. Las tareas G cerraron con una mediana de 5,95 días hábiles, 2 de 4 revisiones dentro de dos días y 4 de 4 primeras validaciones aceptadas. [Inicio de DT-04](https://github.com/agvor/mattermost/issues/17#event-37032789447) · [Aprobación integrada](https://github.com/agvor/mattermost/issues/17#issuecomment-7244387287) · [Script de métricas](https://github.com/agvor/mattermost/blob/57e05f427e/pswe-07-grupo01/github/metricas.py).
+Las tareas G cerraron con una mediana de 5,95 días hábiles, 2 de 4 revisiones dentro de dos días y 4 de 4 primeras validaciones aceptadas. [Historial de DT-04](https://github.com/agvor/mattermost/issues/17) · [Script de métricas](https://github.com/agvor/mattermost/blob/master/pswe-07-grupo01/github/metricas.py).
 
-En las tareas de implementación, TA-02 y TA-03 tuvieron lead times de 3,07 y 3,08 días hábiles y esperas de revisión de 0,20 y 0,01 días. DT-02 y DT-03 tuvieron lead times de 4,86 y 0,44 días, con esperas de 4,43 y 0,04 días. El solapamiento de DT-02 y DT-03 limita la comparación. El inicio efectivo de la validación se registró de forma insuficiente para medir la segunda parte del acuerdo de G-03.
+En las tareas de implementación, TA-02 y TA-03 tuvieron lead times de 3,07 y 3,08 días hábiles y esperas de revisión de 0,20 y 0,01 días. DT-02 y DT-03 tuvieron lead times de 4,86 y 0,44 días, con esperas de 4,43 y 0,04 días.
 
 ## 7. Evidencia, dificultades y arquitectura
 
 La arquitectura se presenta en tres niveles C4: contexto, contenedores y componentes de la aplicación web. El nivel 1 muestra personas y el sistema. El nivel 2 muestra los contenedores de ambas mejoras. Las vistas de nivel 3 detallan los componentes web de cada incremento.
 
-Fuentes editables de [contexto](../entregable01/arquitectura-c4-contexto.mmd), [contenedores](arquitectura-c4-contenedores.mmd), [componentes de miembros](../entregable02/arquitectura-c4-componentes.mmd) y [componentes de mensajes](arquitectura-c4-componentes.mmd).
+Las fuentes editables de contenedores y componentes de mensajes acompañan al informe como `arquitectura-c4-contenedores.mmd` y `arquitectura-c4-componentes.mmd`. Las vistas de [contexto](https://github.com/agvor/mattermost/blob/master/pswe-07-grupo01/entregable01/arquitectura-c4-contexto.mmd) y [componentes de miembros](https://github.com/agvor/mattermost/blob/master/pswe-07-grupo01/entregable02/arquitectura-c4-componentes.mmd) se conservan de los avances.
 
 ![C4 de contexto de Mattermost](../entregable01/arquitectura-c4-contexto.png)
 
 *Figura 3. C4, nivel 1: contexto de Mattermost y sus usuarios.*
 
-El incremento 1 se validó en `38555bc2cb44be0179a29faceae6960c1eb895fa`, con [CI exitosa](https://github.com/agvor/mattermost/actions/runs/40946449657). El [PR #24](https://github.com/agvor/mattermost/pull/24), integrado en `ecfbfaf2`, añadió la documentación y las nueve capturas. La [evidencia del incremento](../evidencia-incremento1/issue-37406/README.md) compara el antes y el después por rol y registra 23 pruebas web en tres suites, 9 comprobaciones de API y el recorrido manual. La paginación con 55 administradores se cubrió mediante pruebas automatizadas; no se incorporó una prueba E2E en Playwright, limitación aceptada en TA-04.
+El incremento 1 se validó en `38555bc2cb44be0179a29faceae6960c1eb895fa`, con [CI exitosa](https://github.com/agvor/mattermost/actions/runs/40946449657). El [PR #24](https://github.com/agvor/mattermost/pull/24), integrado en `ecfbfaf2`, añadió la documentación y las nueve capturas. La [evidencia del incremento](https://github.com/agvor/mattermost/blob/master/pswe-07-grupo01/evidencia-incremento1/issue-37406/README.md) compara el antes y el después por rol y registra 23 pruebas web en tres suites, 9 comprobaciones de API y el recorrido manual. La paginación con 55 administradores se cubrió mediante pruebas automatizadas; no se incorporó una prueba E2E en Playwright, limitación aceptada en TA-04.
 
 Durante la ejecución se abordaron estas dificultades:
 
@@ -300,9 +301,11 @@ La figura 4 amplía la vista del segundo avance para incluir la publicación y l
 
 *Figura 5. C4, nivel 3. Componentes web para representar las secciones desplegables.*
 
-La figura 5 muestra lo incorporado desde el segundo avance. DT-02 añadió la detección de secciones en el formateador Markdown y el componente `DetailsSection`, que el conversor crea a partir de los marcadores del resumen y el cuerpo. DT-03 comprobó y ajustó este recorrido compartido por `PostMarkdown` a través de `Markdown` en vista previa, publicación y edición. El resumen se abre con clic o teclado y la variante `<details open>` inicia abierta. [Evidencia base](https://github.com/agvor/mattermost/blob/57e05f427e/pswe-07-grupo01/evidencia-base/issue-38480/README.md) · [Implementación DT-02](https://github.com/agvor/mattermost/pull/28) · [Integración DT-03](https://github.com/agvor/mattermost/pull/29).
+La figura 5 muestra lo incorporado desde el segundo avance. DT-02 añadió la detección de secciones en el formateador Markdown y el componente `DetailsSection`, que el conversor crea a partir de los marcadores del resumen y el cuerpo. DT-03 comprobó y ajustó este recorrido compartido por `PostMarkdown` a través de `Markdown` en vista previa, publicación y edición. El resumen se abre con clic o teclado y la variante `<details open>` inicia abierta. [Evidencia base](https://github.com/agvor/mattermost/blob/master/pswe-07-grupo01/evidencia-base/issue-38480/README.md) · [Implementación DT-02](https://github.com/agvor/mattermost/pull/28) · [Integración DT-03](https://github.com/agvor/mattermost/pull/29).
 
-DT-04 se validó el 28 de noviembre en `57e05f427ea81eecea83093b3dbcd8e4e85d0c6c`. Pasaron 10 pruebas de Playwright en Chromium (7 funcionales y 3 de preparación) y 384 pruebas de regresión en 12 suites. La validación integrada comprobó vista previa, publicación, edición, foco y teclado, el árbol de accesibilidad de Chromium y el estado inicial independiente para otro lector. [Código entregado](https://github.com/agvor/mattermost/tree/57e05f427ea81eecea83093b3dbcd8e4e85d0c6c) · [Validación y captura](https://github.com/agvor/mattermost/issues/17#issuecomment-7244387287) · [Pruebas y limitaciones](DT-04/README.md).
+La versión entregada de DT-04 se validó el 28 de noviembre en `57e05f427ea81eecea83093b3dbcd8e4e85d0c6c`. Pasaron 10 pruebas locales de Playwright en Chromium (7 funcionales y 3 de preparación) y 384 pruebas de regresión en 12 suites. La validación integrada comprobó vista previa, publicación, edición, foco, teclado, el árbol de accesibilidad de Chromium y el estado inicial independiente para otro lector. El detalle de cobertura acompaña al informe en `DT-04/README.md`. [Código integrado](https://github.com/agvor/mattermost/tree/master) · [Revisión de pruebas](https://github.com/agvor/mattermost/pull/30#pullrequestreview-6098589912) · [Validación y captura](https://github.com/agvor/mattermost/issues/17#issuecomment-7244387287).
+
+Las incidencias del repositorio permiten seguir el flujo con los eventos públicos, aunque el tablero requiere acceso. En DT-04 se puede verificar la [entrada a Lista para iniciar](https://github.com/agvor/mattermost/issues/17#event-37032789447), el [inicio de Revisión](https://github.com/agvor/mattermost/issues/17#event-37556483392), el [traspaso a Validación](https://github.com/agvor/mattermost/issues/17#issuecomment-7241208932) y la [ejecución de CI sobre el SHA integrado](https://github.com/agvor/mattermost/actions/runs/46177583764). TA-04 muestra el cierre completo del flujo y la evidencia integrada. [Cierre de TA-04](https://github.com/agvor/mattermost/issues/13#issuecomment-6711144379).
 
 ### 7.1. Antes y después de las mejoras
 
@@ -331,7 +334,7 @@ La valoración al 28 de noviembre incorpora la evidencia de ambos incrementos. R
 | R1. La consulta omite administradores o expone datos sin permiso. | 1 / 3 / 3, media | El recorrido por roles, la API y la paginación automatizada fueron aceptados en TA-04, sin cambiar permisos del servidor. Persiste el riesgo de regresión y no hay una prueba E2E automatizada de la pantalla. | Alexander |
 | R2. La sección desplegable admite contenido inseguro o difiere entre vistas. | 1 / 3 / 3, media | Se acotó la sintaxis y se probaron entradas inválidas y los tres recorridos del mensaje. La E2E se ejecutó en Chromium. | José |
 | R3. Actions requiere servicios o secretos no disponibles en el fork. | 1 / 2 / 2, baja | G-02 adaptó CI y comprobó ejecución exitosa, fallo controlado y despliegue. DT-04 llegó a revisión con CI en verde. | Alexander |
-| R4. Revisiones o retrabajo exceden la disponibilidad del equipo. | 3 / 2 / 6, alta | La espera de DT-02 llevó a solapar dos revisiones y a ajustar el orden de inicio. El margen del cierre permitió conservar el hito final. | Juan Ignacio |
+| R4. Revisiones o retrabajo exceden la disponibilidad del equipo. | 3 / 2 / 6, alta | La espera de DT-02 llevó a solapar dos revisiones y a ajustar el orden de inicio. DT-04 se entregó tres días después de su fecha objetivo y antes del hito final. | Juan Ignacio |
 | R5. Faltan eventos o evidencia para reproducir las métricas. | 2 / 2 / 4, media | Las etiquetas permitieron reconstruir los traspasos de revisión. El inicio de la validación se registró de forma insuficiente para medir su espera. | Juan Ignacio |
 
 *Tabla 10. Señales de activación y respuestas previstas para los riesgos.*
@@ -419,19 +422,19 @@ El costo base es `(6 + 49 + 6) × ₡5.000 = ₡305.000`; con contingencia, la l
 
 Al 9 de noviembre, el segundo avance contabilizaba 1.520 minutos de G-01, G-02 y TA y proyectaba ₡316.666,67 antes de contingencia. Al 28 de noviembre, los comentarios de ejecución, revisión y validación de las 12 tareas suman 2.310 minutos (38,50 h-p) frente a las 49 h-p del plan. El detalle por grupo es 14 h 55 min para G, 15 h 55 min para TA y 7 h 40 min para DT. El trabajo registrado equivale a ₡192.500 con la tarifa académica. [Incidencias G](https://github.com/agvor/mattermost/issues/3) · [Incidencias TA](https://github.com/agvor/mattermost/issues/4) · [Incidencias DT](https://github.com/agvor/mattermost/issues/5).
 
-La valoración al corte incluye las 6 h-p retrospectivas del primer avance y las 6 h-p estimadas para el cierre y la demostración. El total estimado es de **50,50 h-p y ₡252.500** (`(38,50 + 6 + 6) × ₡5.000`), ₡52.500 por debajo del costo base de ₡305.000. El cálculo imputa ₡0 a gastos adicionales y al uso de la reserva según los registros disponibles.
+La valoración al corte incluye las 6 h-p retrospectivas del primer avance y mantiene las 6 h-p del plan como estimación del cierre y la demostración, cuyo esfuerzo efectivo todavía no está conciliado. El total estimado es de **50,50 h-p y ₡252.500** (`(38,50 + 6 + 6) × ₡5.000`), ₡52.500 por debajo del costo base de ₡305.000. El cálculo imputa ₡0 a gastos adicionales y al uso de la reserva según los registros disponibles.
 
 DT registró 7 h 40 min frente a 18 h-p planificadas. La diferencia de esfuerzo coexistió con los retrasos de calendario. La cola de revisión de DT-02 muestra por qué conviene seguir ambos datos al planificar.
 
 ## 10. Lecciones aprendidas
 
-- **Reservar tiempo de revisión.** El acuerdo de mencionar al siguiente rol dio visibilidad al traspaso, pero DT quedó por debajo de la meta de revisión. Para otro incremento conviene reservar una ventana al preparar la tarea y revisar el calendario si vence el plazo de un día.
+- **Reservar tiempo de revisión.** La mención al siguiente rol hizo visible el traspaso cuando se aplicó. DT alcanzó 3 de 4 revisiones dentro del plazo y quedó por debajo de la meta. En otro incremento, reservar una ventana al preparar la tarea permitiría comprobar la disponibilidad del revisor antes de depender de ella. Juan Ignacio podría verificar el acuerdo con los mismos eventos y registrar el inicio de la validación para medir ambos traspasos.
 - **Validar sobre la versión integrada.** El renderizado compartido facilitó la implementación. Los ajustes de edición y de «Mostrar más» justificaron probar las tres vistas y repetir el recorrido con dos cuentas sobre el SHA entregado.
 - **Medir la espera y el retrabajo.** Las etiquetas y los comentarios permitieron distinguir duración de calendario y esfuerzo. Registrar el inicio de validación y las devoluciones desde Revisión permitiría evaluar el acuerdo completo y complementar el porcentaje de primera aceptación.
 
 ## 11. Coevaluación
 
-La coevaluación final recoge las notas de la [coevaluación del 9 de noviembre](https://github.com/agvor/mattermost/issues/9#issuecomment-6754419178) y los aportes del cierre.
+Las notas sugeridas para la entrega final se basan en el acuerdo documentado por los tres integrantes el 9 de noviembre. Las justificaciones incorporan los aportes del cierre. [Acuerdo de coevaluación del segundo avance](https://github.com/agvor/mattermost/issues/9#issuecomment-6754419178).
 
 *Tabla 14. Coevaluación del equipo.*
 
@@ -453,7 +456,7 @@ La coevaluación final recoge las notas de la [coevaluación del 9 de noviembre]
 8. GitHub Docs. [REST API endpoints for timeline events](https://docs.github.com/en/rest/issues/timeline). Historial de cambios en Issues.
 9. GitHub Docs. [Events that trigger workflows](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows). Eventos de Issues para ejecutar Actions.
 
-Uso de IA. Claude y Codex apoyaron el análisis inicial, la planificación y la revisión del flujo de trabajo y CI/CD. Claude apoyó las pruebas E2E y la documentación de DT-04. Codex apoyó la revisión de la consigna, la consolidación de resultados y la preparación del informe final. El equipo contrastó las sugerencias con la consigna, el repositorio y la evidencia del proyecto. El [registro unificado de prompts del entregable 2](https://github.com/agvor/mattermost/blob/master/pswe-07-grupo01/entregable02/PROMPTS_USO_IA.md) reúne las consultas representativas de los dos avances y del cierre.
+Claude y Codex apoyaron el análisis inicial, la planificación y la revisión del flujo de trabajo y CI/CD. Claude apoyó las pruebas E2E y la documentación de DT-04. Codex apoyó la revisión de la consigna, la consolidación de resultados y la preparación del informe final. Los resultados reportados se contrastaron con la consigna, las pruebas y el historial de GitHub. Los prompts de los avances están en el [registro del primer avance](https://github.com/agvor/mattermost/blob/master/pswe-07-grupo01/entregable01/PROMPTS_USO_IA.md) y el [registro del segundo avance](https://github.com/agvor/mattermost/blob/master/pswe-07-grupo01/entregable02/PROMPTS_USO_IA.md).
 
 
 ## Anexo A. Configuración y uso de las métricas
