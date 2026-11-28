@@ -25,7 +25,7 @@ Cada tarea tiene tres roles asignados a personas distintas:
 - El revisor comprueba la calidad técnica y documental: examina los cambios, las pruebas y su coherencia con el plan. Su aprobación permite pasar a Validación.
 - El validador comprueba que el resultado funcione y cumpla los criterios de aceptación. Reproduce las comprobaciones y, después de verificar la versión integrada, marca la tarea como Entregada y cierra la incidencia.
 
-Cualquier cambio en la asignación de roles se registrará en la incidencia (*issue*).
+Cualquier cambio en la asignación de roles se registra en la incidencia (*issue*).
 
 Los identificadores de las tablas son códigos de tareas del plan. Las tareas G-01 a G-04 corresponden a [#6 a #9](https://github.com/agvor/mattermost/issues/3), TA-01 a TA-04 a [#10 a #13](https://github.com/agvor/mattermost/issues/4), y DT-01 a DT-04 a [#14 a #17](https://github.com/agvor/mattermost/issues/5). Los criterios de aceptación conservan los códigos del entregable 1 y se citan con la palabra «criterio» para distinguirlos de las tareas.
 
@@ -48,7 +48,7 @@ G-01 se revisó y validó manualmente durante la configuración de CI. G-02 comp
 
 Como miembro de un equipo, quiero identificar y filtrar sus Team Admins para saber a quién acudir sin necesitar acceso a la System Console.
 
-La historia se aceptará cuando la etiqueta y el filtro reflejen la membresía real, funcionen con la búsqueda y la paginación y respeten los permisos. Debe cumplir los criterios TA-01 a TA-03 y conservar el comportamiento de las listas existentes, según el criterio RG-01.
+Los criterios TA-01 a TA-03 exigían que la etiqueta y el filtro reflejaran la membresía real, funcionaran con la búsqueda y la paginación y respetaran los permisos. El criterio RG-01 exigía conservar el comportamiento de las listas existentes.
 
 *Tabla 2. Tareas y responsables del incremento de identificación de Team Admins.*
 
@@ -63,7 +63,7 @@ La historia se aceptará cuando la etiqueta y el filtro reflejen la membresía r
 
 Como persona que publica o lee información extensa, quiero una sección con resumen visible y contenido desplegable para consultar detalles sin desplazar toda la conversación.
 
-La historia incluirá secciones no anidadas con párrafos y código. Debe funcionar de forma consistente en la vista previa, la publicación y la edición, admitir el uso del teclado y producir una salida segura, según los criterios DT-01 a DT-04 y RG-01.
+La historia incluyó secciones no anidadas con párrafos y código. Los criterios DT-01 a DT-04 y RG-01 exigían consistencia en la vista previa, la publicación y la edición, uso del teclado y una salida segura.
 
 *Tabla 3. Tareas y responsables del incremento de secciones desplegables.*
 
@@ -74,9 +74,9 @@ La historia incluirá secciones no anidadas con párrafos y código. Debe funcio
 | DT-03 | Integrar los recorridos del mensaje. Usar la sección en vista previa, publicación y edición. Agregar pruebas de consistencia entre esas vistas y de regresión de mensajes ordinarios. | José | Juan Ignacio | Alexander | DT-02 |
 | DT-04 | Validar y entregar el incremento. Ejecutar los casos funcionales, de accesibilidad y de salida segura, agregar las pruebas E2E pertinentes y guardar evidencia del antes y el después. Alexander reproduce los casos en la versión integrada. | Juan Ignacio | José | Alexander | DT-03 |
 
-Los defectos encontrados durante la revisión o la validación se corregirán en la tarea de origen. TA-04 y DT-04 comprobarán el resultado conjunto de cada incremento. Una historia se cerrará cuando todas sus tareas estén entregadas y se hayan cumplido sus criterios de aceptación.
+El flujo establece que los defectos de revisión o validación se corrigen en la tarea de origen. TA-04 y DT-04 comprobaron el resultado de sus respectivos incrementos. El cierre de cada historia requirió la entrega de todas sus tareas y el cumplimiento de sus criterios de aceptación.
 
-El alcance comprende la interfaz web. Se excluyen nuevos roles o permisos, el rediseño de la System Console, los directorios entre equipos y los clientes móviles nativos. En mensajes se excluyen secciones anidadas, adjuntos dentro de ellas, persistencia del estado abierto o cerrado y compatibilidad completa con el Markdown de GitHub. Los ajustes de alcance deberán justificarse y registrarse en el plan.
+El alcance comprende la interfaz web. Se excluyen nuevos roles o permisos, el rediseño de la System Console, los directorios entre equipos y los clientes móviles nativos. En mensajes se excluyen secciones anidadas, adjuntos dentro de ellas, persistencia del estado abierto o cerrado y compatibilidad completa con el Markdown de GitHub. Los ajustes de alcance se justifican y registran en el plan.
 
 ## 3. Asignación y ejecución en GitHub Projects
 
@@ -99,11 +99,11 @@ La etapa Revisión incluye la espera para iniciar la revisión y la revisión de
 
 ### 3.1. Organización de las incidencias
 
-El [tablero PSWE-07 Grupo 01: Ejecución](https://github.com/users/agvor/projects/1) organiza tres incidencias principales: [G / #3](https://github.com/agvor/mattermost/issues/3), [TA / #4](https://github.com/agvor/mattermost/issues/4) y [DT / #5](https://github.com/agvor/mattermost/issues/5). Las doce tareas están registradas como subincidencias (*sub-issues*) de esas historias [3]. Las historias TA y DT enlazan las incidencias originales de Mattermost. Las incidencias principales servirán para consultar el progreso; la medición se realizará sobre sus tareas.
+El [tablero PSWE-07 Grupo 01: Ejecución](https://github.com/users/agvor/projects/1) organiza tres incidencias principales: [G / #3](https://github.com/agvor/mattermost/issues/3), [TA / #4](https://github.com/agvor/mattermost/issues/4) y [DT / #5](https://github.com/agvor/mattermost/issues/5). Las doce tareas están registradas como subincidencias (*sub-issues*) de esas historias [3]. Las historias TA y DT enlazan las incidencias originales de Mattermost. Las incidencias principales muestran el progreso y las tareas proporcionan los datos para las métricas.
 
-Alexander cargó las incidencias en G-01. Cada tarea tiene una sola persona asignada en Assignee, según la tabla. Los campos Revisor y Validador permiten seleccionar a Alexander, José o Juan Ignacio; Grupo permite elegir G, TA o DT [4]. También se registrarán el estado, la fecha objetivo, la estimación y el esfuerzo real en horas-persona. La descripción incluirá el marcador de identificación del anexo A, los criterios de aceptación, las dependencias y los enlaces al *pull request* (PR) y a la evidencia.
+Alexander cargó las incidencias en G-01. Cada tarea tiene una sola persona asignada en Assignee, según la tabla. Los campos Revisor y Validador permiten seleccionar a Alexander, José o Juan Ignacio; Grupo permite elegir G, TA o DT [4]. El tablero incluye campos para el estado, la fecha objetivo, la estimación y el esfuerzo real en horas-persona. La descripción de cada tarea reúne el marcador del anexo A, los criterios de aceptación, las dependencias y los enlaces al *pull request* (PR) y a la evidencia.
 
-La vista Flujo agrupa las tareas por estado. La vista Plan muestra historias, tareas, responsables y fechas. Cada PR se enlazará en su tarea. El responsable seguirá asignado durante todo el proceso; el revisor y el validador consultarán sus tareas en el tablero.
+La vista Flujo agrupa las tareas por estado. La vista Plan muestra historias, tareas, responsables y fechas. Cada PR se enlaza en su tarea. El responsable conserva la asignación durante todo el proceso. El revisor y el validador consultan sus tareas en el tablero.
 
 ### 3.2. Estados y responsables de cada transición
 
@@ -120,27 +120,27 @@ La vista Flujo agrupa las tareas por estado. La vista Plan muestra historias, ta
 
 Las condiciones de Lista para iniciar corresponden a la *Definition of Ready* del primer entregable. Una tarea cumple la *Definition of Done* al contar con revisión aprobada, pruebas pertinentes exitosas, evidencia vinculada, documentación actualizada y comprobación de la versión integrada.
 
-Trabajo en curso (WIP). Se permitirá como máximo una tarea en Implementación, una en Revisión y una en Validación. El equipo controlará estos límites y priorizará terminar las tareas iniciadas. Una tarea podrá comenzar cuando sus dependencias estén Entregadas.
+El límite de trabajo en curso (WIP) es de una tarea en Implementación, una en Revisión y una en Validación. El equipo prioriza terminar las tareas iniciadas. Una tarea comienza cuando sus dependencias están Entregadas. La sección 7 documenta las excepciones de DT-03.
 
-Quien solicite correcciones devolverá la tarea a Implementación y explicará el motivo con evidencia. Para registrar un bloqueo, añadirá la etiqueta `bloqueada` y documentará quién debe resolverlo. Retirará la etiqueta cuando se resuelva. Durante el bloqueo, la tarea conservará su etapa y contará dentro del límite de trabajo en curso.
+Quien solicita correcciones devuelve la tarea a Implementación y explica el motivo con evidencia. Para registrar un bloqueo, añade la etiqueta `bloqueada` y documenta quién debe resolverlo. Retira la etiqueta al resolverlo. Durante el bloqueo, la tarea conserva su etapa y cuenta dentro del límite de trabajo en curso.
 
-El validador cerrará la incidencia después de comprobar la versión integrada. El equipo desactivará los cierres automáticos desde PR y las automatizaciones de Projects que adelanten el estado Entregada [5].
+Según el flujo acordado, el validador cierra la incidencia después de comprobar la versión integrada. Los cierres automáticos desde PR y las automatizaciones de Projects que adelantan el estado Entregada quedan desactivados [5].
 
 ### 3.3. Registro de transiciones y métricas
 
-Cada integrante registrará los cambios de etapa añadiendo la etiqueta `flujo:*` correspondiente en la incidencia. Esperará a que termine la sincronización antes del siguiente cambio en esa tarea. El revisor añadirá `revision:iniciada` al comenzar su primera revisión y la conservará durante las correcciones. Los comentarios documentarán decisiones, motivos de devolución o bloqueo y enlaces al PR, las pruebas y el SHA validado.
+Cada integrante registra los cambios de etapa con la etiqueta `flujo:*` correspondiente y espera a que termine la sincronización antes del siguiente cambio. El revisor añade `revision:iniciada` al comenzar su primera revisión y la conserva durante las correcciones. Los comentarios documentan decisiones, motivos de devolución o bloqueo y enlaces al PR, las pruebas y el SHA validado.
 
 El workflow `.github/workflows/pswe07-proceso.yml` retira las etiquetas de etapas anteriores y actualiza Status en Projects. Usa la fecha, el actor y el identificador de cada evento del historial de GitHub [8, 9]. El script `metricas.py` genera el historial, los valores por tarea y el resumen de métricas en archivos JSON, CSV y Markdown. El anexo A reúne las etiquetas y las instrucciones de configuración y consulta.
 
-La medición se ejecuta al cambiar etiquetas, cerrar o reabrir incidencias, además de una ejecución semanal y la opción manual. Juan Ignacio conservará una copia de los reportes utilizados en cada entrega. Cada integrante actualizará su comentario de esfuerzo en la incidencia al terminar cada sesión, según el anexo A.5.
+La medición se ejecuta al cambiar etiquetas, cerrar o reabrir incidencias, además de una ejecución semanal y la opción manual. Juan Ignacio es responsable de conservar los reportes de cada entrega. Cada integrante actualiza su comentario de esfuerzo al terminar cada sesión, según el anexo A.5.
 
 La automatización fue activada y validada en G-01 y G-02. El [PR #19](https://github.com/agvor/mattermost/pull/19) corrigió el tratamiento de eventos erróneos, avisos y sincronización; la validación de G-01 reprodujo 18 pruebas, incluido un historial con devolución y bloqueo. Los resultados del incremento 1 se resumen en la sección 6.1.
 
 ## 4. CI/CD, revisión y pruebas
 
-La rama de integración es `master` del fork del grupo. Cada tarea partirá de su versión actual y usará una rama breve con el prefijo `pswe07/` y su identificador, por ejemplo, `pswe07/G-03`, `pswe07/TA-02` o `pswe07/DT-03`. Se registrará el SHA de partida para relacionar el cambio con la base documentada.
+La rama de integración es `master` del fork del grupo. La estrategia usa ramas breves con el prefijo `pswe07/` y el identificador de la tarea, por ejemplo, `pswe07/G-03`, `pswe07/TA-02` o `pswe07/DT-03`. El SHA de partida relaciona el cambio con la base documentada.
 
-Los PR se dirigen a `master` del mismo fork, siguen la plantilla del repositorio y enlazan la tarea, sus criterios, las pruebas y la evidencia. La integración requerirá revisión aprobada, controles exitosos y validación del resultado. Después se comprobará la versión integrada y se eliminará la rama de la tarea. Los enlaces al PR y a sus commits permanecerán en la incidencia.
+Los PR se dirigen a `master` del mismo fork, siguen la plantilla del repositorio y enlazan la tarea, sus criterios, las pruebas y la evidencia. La integración requiere revisión aprobada, controles exitosos y validación del resultado. Después se comprueba la versión integrada y se elimina la rama de la tarea. Los enlaces al PR y a sus commits permanecen en la incidencia.
 
 En G-02 se adaptaron los controles aplicables de los flujos de [webapp](https://github.com/agvor/mattermost/blob/master/.github/workflows/webapp-ci.yml) y [servidor](https://github.com/agvor/mattermost/blob/master/.github/workflows/server-ci.yml), mediante el [PR #20](https://github.com/agvor/mattermost/pull/20) y el workflow `pswe07-ci.yml`. Los controles se seleccionan por componentes modificados y sus dependencias; los servicios de publicación y las integraciones propias del repositorio oficial quedan fuera del alcance académico. Los controles se ejecutan en PR a `master`, al integrar y manualmente, con resultados identificados por SHA. La [guía CI/CD](../github/CI_CD.md) detalla comandos, artefactos, despliegue y recuperación. La sección 7 resume la evidencia y sus limitaciones.
 
@@ -151,17 +151,17 @@ En G-02 se adaptaron los controles aplicables de los flujos de [webapp](https://
 | Documentación y proceso | Coherencia con la consigna, enlaces válidos y reproducción de las instrucciones por el validador. |
 | Web | Instalación según el archivo de dependencias bloqueadas, lint, tipos, pruebas unitarias y de componentes afectados, y compilación web. Regresión de los componentes compartidos modificados. |
 | Servidor y API | Si cambia el servidor: formato y controles de Go, pruebas de los paquetes afectados, consulta y permisos, integración con PostgreSQL cuando corresponda y compilación. |
-| Incremento completo | Pruebas E2E de los criterios de aceptación y validación por roles o recorridos del mensaje. Comprobación del ambiente con web y servidor sobre la misma versión; se reutilizará el servidor base si no cambia. |
+| Incremento completo | Pruebas E2E de los criterios de aceptación y validación por roles o recorridos del mensaje. Comprobación del ambiente con web y servidor sobre la misma versión. Se reutiliza el servidor base si no cambia. |
 
-Un control fallido impedirá integrar el cambio. Una ejecución omitida no contará como prueba realizada. Los fallos y las devoluciones se corregirán en la misma tarea; si hay cambios relevantes después de la aprobación, se revisará y validará de nuevo el SHA actualizado.
+Un control fallido impide integrar el cambio. La evidencia incluye las pruebas ejecutadas. Los fallos y las devoluciones se corrigen en la misma tarea. Los cambios relevantes después de la aprobación requieren revisar y validar de nuevo el SHA actualizado.
 
-El despliegue será manual al ambiente académico, con artefactos identificados por SHA y recuperación documentada de la última versión validada. En G-02, Alexander ejecutó el despliegue y la recuperación; José revisó la configuración y Juan Ignacio validó los registros. Se comprobaron la respuesta del servidor, los SHA y el recorrido funcional, con la limitación de capturas registrada en la sección 7. Las pruebas y los reportes se vincularán a la tarea y se conservarán hasta la defensa.
+El despliegue al ambiente académico es manual, con artefactos identificados por SHA y recuperación documentada de la última versión validada. En G-02, Alexander ejecutó el despliegue y la recuperación. José revisó la configuración y Juan Ignacio validó los registros. Se comprobaron la respuesta del servidor, los SHA y el recorrido funcional, con la limitación de capturas registrada en la sección 7. Las incidencias enlazan las pruebas y los reportes de la entrega.
 
-Los ajustes del proceso también se versionarán: cada cambio en estados, roles, límites de trabajo o controles tendrá motivo, fecha de aplicación e indicador esperado en su incidencia y PR. Si afecta Actions, el PR incluirá el cambio en `.github/workflows/` y el enlace a una ejecución que lo compruebe. La mejora seleccionada en G-03 enlazará esos registros para comparar el proceso anterior y el ajustado.
+El proceso prevé versionar los cambios en estados, roles, límites de trabajo o controles y documentar su motivo, su fecha de aplicación y su indicador en la incidencia y el PR. Los cambios en Actions se versionan en `.github/workflows/` y se respaldan con una ejecución. La sección 6 compara los resultados antes y después del acuerdo de G-03.
 
 ## 5. Calendario y seguimiento
 
-La capacidad prevista se mantiene en 4 horas semanales por integrante, 12 horas-persona para el equipo. Las fechas de la tabla son objetivos de trabajo. La sección 9 presenta la estimación inicial de esfuerzo mediante PERT. Antes de pasar una tarea a Lista para iniciar, el equipo revisará sus supuestos según el análisis técnico disponible. Si el esfuerzo supera la capacidad, el equipo dividirá las tareas o ajustará las fechas de trabajo y el alcance dentro de las exclusiones acordadas, sin eliminar revisiones ni pruebas [2].
+El plan partió de una capacidad de 4 horas semanales por integrante, 12 horas-persona para el equipo. Las fechas de la tabla corresponden a los objetivos del plan. La sección 9 presenta la estimación inicial de esfuerzo mediante PERT. La planificación contempló revisar los supuestos antes de iniciar cada tarea y ajustar fechas o alcance ante excesos de capacidad, conservando las revisiones y las pruebas [2].
 
 *Tabla 6. Calendario objetivo de tareas e hitos; el seguimiento al corte se detalla debajo.*
 
@@ -199,7 +199,7 @@ Fuente editable: [plan-gantt.tex](plan-gantt.tex).
 | 23 al 29 de noviembre | 3,5 | 3 | 4 | 10,5 |
 | Total planificado | 22,25 | 18,25 | 14,5 | 55 |
 
-El anexo B detalla el reparto por tarea y rol. El cierre asigna dos horas a cada integrante. Antes de iniciar las tareas se revisará la carga semanal; el uso de contingencia deberá caber en la disponibilidad restante o requerirá reprogramación. La capacidad libre no es esfuerzo presupuestado.
+El anexo B detalla el reparto por tarea y rol. El plan asignó dos horas de cierre a cada integrante y reservó el uso de contingencia para la disponibilidad restante o una reprogramación. Las horas presupuestadas corresponden al trabajo planificado.
 
 ### 5.1. Avance y ajustes al 9 de noviembre
 
@@ -212,7 +212,7 @@ Los responsables se mantienen según las tablas 1 a 3. A continuación se resume
 - **G-03, Juan Ignacio:** entregada el 9 de noviembre. La evaluación del incremento 1 y la mejora de proceso quedaron documentadas en [#8](https://github.com/agvor/mattermost/issues/8).
 - **G-04, Alexander:** entregada el 9 de noviembre. El informe, el PDF y los diagramas C4 se consolidaron en el [PR #25](https://github.com/agvor/mattermost/pull/25), asociado a [#9](https://github.com/agvor/mattermost/issues/9).
 
-La preparación del proceso terminó después de lo previsto y TA-04 se entregó cinco días de calendario después de su objetivo. G-03 se entregó el 9 de noviembre, frente al objetivo del 3–4, lo que redujo el tiempo para consolidar el informe. Las esperas y la respuesta propuesta se analizan en la sección 6.1.
+La preparación del proceso terminó después de lo previsto y TA-04 se entregó cinco días de calendario después de su objetivo. G-03 se entregó el 9 de noviembre, frente al objetivo del 3–4, lo que redujo el tiempo para consolidar el informe. La sección 6.1 describe las esperas y el acuerdo de traspaso.
 
 ### 5.2. Avance del 9 al 28 de noviembre
 
@@ -239,13 +239,13 @@ Las métricas se calculan sobre las tareas TA y DT, por incremento y tipo de tra
 | Espera de revisión | Historial de etiquetas: tiempo desde la primera entrada a Revisión hasta la primera adición posterior de `revision:iniciada`, cuando el revisor comienza a trabajar. | Al menos el 80 % de las tareas en 2 días hábiles o menos. |
 | Aceptación en la primera validación (%CA) | `100 × tareas aceptadas en la primera validación / tareas con primera validación concluida`. La primera salida de Validación hacia Entregada cuenta como aceptación; hacia Implementación, como rechazo. Las salidas ambiguas se señalan para revisión y se excluyen del porcentaje hasta aclararlas. | 80 % o más. |
 
-Las fechas y horas se registrarán en formato ISO 8601, con la zona `America/Costa_Rica` (UTC-06:00). Para evaluar las metas se contará el tiempo de lunes a viernes, excluyendo los fines de semana; cada 24 horas acumuladas en esos días equivaldrá a un día hábil. Los feriados se incluirán en el cálculo. El esfuerzo efectivo se registrará aparte, según las sesiones de trabajo.
+Las fechas y horas se registran en formato ISO 8601, con la zona `America/Costa_Rica` (UTC-06:00). Para evaluar las metas se cuenta el tiempo de lunes a viernes, incluidos los feriados. Cada 24 horas acumuladas en esos días equivalen a un día hábil. El esfuerzo efectivo se registra aparte, según las sesiones de trabajo.
 
-Juan Ignacio revisará los valores por tarea, el número de observaciones y los denominadores de los porcentajes. El reporte incluirá las tareas abiertas con su antigüedad o espera acumulada, las reaperturas y los datos pendientes de revisión. El cálculo usará las fechas reales del historial de GitHub, la primera entrada a cada etapa medida y el resultado de la primera validación.
+Juan Ignacio estuvo a cargo del seguimiento de los valores por tarea, el número de observaciones y los denominadores de los porcentajes. El reporte registra la antigüedad o la espera acumulada de las tareas abiertas, las reaperturas y las observaciones sobre los datos. El cálculo usa las fechas del historial de GitHub, la primera entrada a cada etapa medida y el resultado de la primera validación.
 
 En G-03 se usaron los registros para analizar el flujo observado e identificar las esperas. Ambos incrementos se midieron con las mismas definiciones. La comparación considera las diferencias técnicas y el tamaño reducido de la muestra.
 
-### 6.1. Evaluación del incremento 1 y mejora propuesta
+### 6.1. Evaluación del incremento 1 y acuerdo de traspaso
 
 La [evaluación de G-03](https://github.com/agvor/mattermost/issues/8#issuecomment-6725454185) se basa en el [reporte del 7 de noviembre, ejecución 42400065597](https://github.com/agvor/mattermost/actions/runs/42400065597):
 
@@ -254,7 +254,7 @@ La [evaluación de G-03](https://github.com/agvor/mattermost/issues/8#issuecomme
 
 El tablero y las métricas se actualizaron automáticamente, y la validación de G-03 reprodujo los cálculos. La principal dificultad fueron los traspasos: G-01 y G-02 esperaron unos 6,8 días hábiles para iniciar la revisión. En TA-04 transcurrieron 3,17 días hábiles entre la entrada a Validación y la entrega, intervalo que incluye espera y trabajo. TA-02 volvió de Revisión a Implementación y, después de la corrección, fue aceptada en su primera validación. Ese resultado forma parte del 100 %; el indicador no mide la ausencia de correcciones durante todo el proceso.
 
-G-03 propone mencionar al siguiente rol al pasar una tarea a Revisión o Validación, y responder o actuar en un día hábil. Todo el equipo participa y Juan Ignacio da seguimiento. La meta para DT es que al menos el 80 % de las tareas tenga esperas de revisión y validación de un día hábil o menos, con lead time mediano de cinco días o menos.
+En G-03 el equipo acordó mencionar al siguiente rol al pasar una tarea a Revisión o Validación y responder o actuar en un día hábil. Juan Ignacio quedó a cargo del seguimiento. La meta para DT fue que al menos el 80 % de las tareas tuviera esperas de revisión y validación de un día hábil o menos, con lead time mediano de cinco días o menos.
 
 El acuerdo contemplaba registrar el inicio de las comprobaciones para medir la espera de validación desde la entrada a esa etapa.
 
@@ -334,15 +334,15 @@ La valoración al 28 de noviembre incorpora la evidencia de ambos incrementos. R
 | R4 | La espera de revisión supera dos días hábiles o el esfuerzo pendiente excede la capacidad hasta el hito. | Acordar un horario de revisión, terminar el trabajo iniciado y ajustar fechas y asignaciones, conservando los criterios de aceptación. |
 | R5 | La revisión semanal detecta una tarea sin eventos, SHA o resultados. | Completar el registro a partir de evidencia verificable; declarar los datos irrecuperables y su efecto en las métricas. |
 
-La contingencia de la línea base es global, de 5,5 h-p (10 % de las 55 h-p previstas al planificar), para trabajo adicional por riesgos identificados que no esté incluido en PERT. Cada activación registrará fecha, acción, esfuerzo y resultado en su incidencia. Los fallos de permisos o de salida segura impedirán entregar hasta corregirlos; si comprometen un hito, se revisará el plan.
+La línea base reservó una contingencia global de 5,5 h-p (10 % de las 55 h-p planificadas) para trabajo adicional por los riesgos identificados fuera de PERT. El plan definió registrar cada activación con su fecha, acción, esfuerzo y resultado. Los criterios de entrega exigieron corregir los fallos de permisos o de salida segura.
 
 ## 9. Costos
 
 ### 9.1. Alcance y supuestos
 
-El presupuesto cubre todo el proyecto: preparación del entregable 1, ejecución de ambos incrementos y cierre del 30 de noviembre. Se valorará el trabajo mediante una tarifa hipotética de ₡5.000 por hora-persona, uniforme para los tres integrantes. Es una referencia académica de costo de oportunidad, sin remuneraciones previstas ni pretensión de representar una tarifa de mercado.
+El presupuesto cubre la preparación del entregable 1, la ejecución de ambos incrementos y el cierre del 30 de noviembre. El esfuerzo se valoró con una tarifa académica de ₡5.000 por hora-persona, uniforme para los tres integrantes.
 
-La disponibilidad prevista es de cuatro horas semanales por integrante, doce horas-persona para el equipo. El ambiente se ejecutará con Docker en equipos propios. Se contabilizarán únicamente los gastos adicionales atribuibles al proyecto; no se imputarán depreciación del equipo, electricidad o suscripciones ya disponibles sin gasto adicional.
+La disponibilidad planificada fue de cuatro horas semanales por integrante, doce horas-persona para el equipo. El ambiente utilizó Docker en equipos propios. El modelo contabilizó los gastos adicionales atribuibles al proyecto y excluyó la depreciación, la electricidad y las suscripciones existentes.
 
 ### 9.2. Método y estimación del esfuerzo
 
@@ -376,7 +376,7 @@ El esfuerzo PERT se redondea hacia arriba a múltiplos de 0,5 horas por tarea; l
 | DT-04 | 2 | 3 | 4 | 3,00 | 3 | Validar el incremento, completar E2E y reproducir los casos sobre la versión integrada. |
 | Total de las doce tareas | 28 | 45,5 | 81 | 48,50 | 49 | Plan redondeado por tarea. |
 
-Por ejemplo, `(3 + 4 × 5 + 11) / 6` da aproximadamente 5,67 h-p para G-02, que se redondean a 6. Las doce tareas suman 48,5 h-p mediante PERT y 49 después del redondeo. Se añaden 6 h-p para comparación final de métricas, documentación, demostración y ensayo. Un cambio mayor en la API o el analizador requerirá reestimar antes de continuar.
+Por ejemplo, `(3 + 4 × 5 + 11) / 6` da aproximadamente 5,67 h-p para G-02, que se redondean a 6. Las doce tareas suman 48,5 h-p mediante PERT y 49 después del redondeo. La línea base añadió 6 h-p para la comparación final de métricas, la documentación, la demostración y el ensayo.
 
 ### 9.3. Recursos y presupuesto
 
@@ -384,11 +384,11 @@ Por ejemplo, `(3 + 4 × 5 + 11) / 6` da aproximadamente 5,67 h-p para G-02, que 
 
 | Recurso | Gasto adicional previsto | Condición y seguimiento |
 |---|---:|---|
-| Equipos propios y Docker | ₡0 | No se contratará infraestructura; se registrará cualquier gasto adicional que llegue a requerirse. |
-| GitHub Actions y artefactos | ₡0 | Se prevé utilizar las opciones incluidas. GitHub documenta ejecución gratuita con runners estándar en repositorios públicos [7]. |
-| Herramientas de IA y otras herramientas disponibles | ₡0 | Se utilizarán sin adquirir suscripciones adicionales para este proyecto. |
+| Equipos propios y Docker | ₡0 | La línea base utilizó infraestructura propia. |
+| GitHub Actions y artefactos | ₡0 | La línea base contempló las opciones incluidas. GitHub documenta ejecución gratuita con runners estándar en repositorios públicos [7]. |
+| Herramientas de IA y otras herramientas disponibles | ₡0 | La línea base contempló las herramientas disponibles. |
 
-Los valores de ₡0 corresponden a gastos adicionales previstos. Alexander dará seguimiento al consumo y la retención de artefactos. Cualquier cargo previsto requerirá actualizar el presupuesto antes de incurrir en él.
+Los valores de ₡0 corresponden a la línea base de gastos adicionales. Alexander tuvo a cargo el seguimiento del consumo y la retención de artefactos.
 
 *Tabla 13. Presupuesto del proyecto y reserva de contingencia.*
 
@@ -409,7 +409,7 @@ El costo base es `(6 + 49 + 6) × ₡5.000 = ₡305.000`; con contingencia, la l
 
 Al 9 de noviembre, el segundo avance contabilizaba 1.520 minutos de G-01, G-02 y TA y proyectaba ₡316.666,67 antes de contingencia. Al 28 de noviembre, los comentarios de ejecución, revisión y validación de las 12 tareas suman 2.310 minutos (38,50 h-p) frente a las 49 h-p del plan. El detalle por grupo es 14 h 55 min para G, 15 h 55 min para TA y 7 h 40 min para DT. El trabajo registrado equivale a ₡192.500 con la tarifa académica. [Incidencias G](https://github.com/agvor/mattermost/issues/3) · [Incidencias TA](https://github.com/agvor/mattermost/issues/4) · [Incidencias DT](https://github.com/agvor/mattermost/issues/5).
 
-Se mantienen las 6 h-p retrospectivas del primer avance y las 6 h-p estimadas para el cierre y la demostración. La proyección al corte es de **50,50 h-p y ₡252.500** (`(38,50 + 6 + 6) × ₡5.000`). Queda ₡52.500 por debajo del costo base de ₡305.000. El registro disponible no muestra gastos adicionales ni uso imputado de la reserva. El costo de cierre conserva su estimación hasta disponer de las horas efectivas.
+La valoración al corte incluye las 6 h-p retrospectivas del primer avance y las 6 h-p estimadas para el cierre y la demostración. El total estimado es de **50,50 h-p y ₡252.500** (`(38,50 + 6 + 6) × ₡5.000`), ₡52.500 por debajo del costo base de ₡305.000. El cálculo imputa ₡0 a gastos adicionales y al uso de la reserva según los registros disponibles.
 
 DT registró 7 h 40 min frente a 18 h-p planificadas. La diferencia de esfuerzo coexistió con los retrasos de calendario. La cola de revisión de DT-02 muestra por qué conviene seguir ambos datos al planificar.
 
@@ -421,7 +421,7 @@ DT registró 7 h 40 min frente a 18 h-p planificadas. La diferencia de esfuerzo 
 
 ## 11. Coevaluación
 
-Las notas sugeridas toman como referencia la [coevaluación del 9 de noviembre](https://github.com/agvor/mattermost/issues/9#issuecomment-6754419178) y los aportes del cierre.
+La coevaluación final recoge las notas de la [coevaluación del 9 de noviembre](https://github.com/agvor/mattermost/issues/9#issuecomment-6754419178) y los aportes del cierre.
 
 *Tabla 14. Coevaluación del equipo.*
 
@@ -443,20 +443,20 @@ Las notas sugeridas toman como referencia la [coevaluación del 9 de noviembre](
 8. GitHub Docs. [REST API endpoints for timeline events](https://docs.github.com/en/rest/issues/timeline). Historial de cambios en Issues.
 9. GitHub Docs. [Events that trigger workflows](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows). Eventos de Issues para ejecutar Actions.
 
-Uso de IA. Codex se consultó como apoyo para revisar la planificación, la descomposición de tareas y la coherencia del flujo de trabajo y de CI/CD. Las sugerencias se contrastaron con la consigna, el primer entregable, el repositorio y la documentación oficial. El [registro de prompts](https://github.com/agvor/mattermost/blob/master/pswe-07-grupo01/entregable02/PROMPTS_USO_IA.md) reúne consultas generales y representativas en formato reutilizable. El equipo conserva la responsabilidad sobre las decisiones, la elaboración de los artefactos y la validación de los resultados.
+Uso de IA. Claude y Codex apoyaron el análisis inicial, la planificación y la revisión del flujo de trabajo y CI/CD. Claude apoyó las pruebas E2E y la documentación de DT-04. Codex apoyó la revisión de la consigna, la consolidación de resultados y la preparación del informe final. El equipo contrastó las sugerencias con la consigna, el repositorio y la evidencia del proyecto. El [registro unificado de prompts del entregable 2](https://github.com/agvor/mattermost/blob/master/pswe-07-grupo01/entregable02/PROMPTS_USO_IA.md) reúne las consultas representativas de los dos avances y del cierre.
 
 
 ## Anexo A. Configuración y uso de las métricas
 
 ### A.1. Identificación de tareas y etiquetas
 
-Cada incidencia de tarea tendrá las etiquetas `pswe07` y `tipo:tarea` y este marcador en su descripción, sustituyendo TA-02 por su código del plan:
+Cada incidencia de tarea requiere las etiquetas `pswe07` y `tipo:tarea` y este marcador en su descripción, con el código correspondiente del plan en lugar de TA-02.
 
 ```html
 <!-- pswe07:key=TA-02 -->
 ```
 
-El script obtiene la tarea y el grupo (G, TA o DT) exclusivamente de ese marcador. El título y el campo Grupo del tablero no lo sustituyen. En G-01 se comprobará que cada código coincida con el plan y aparezca correctamente en `metricas.csv` y en el grupo correspondiente de `resumen.json`. Los historiales de prueba se verificarán aparte; las incidencias etiquetadas `pswe07:prueba` se excluyen de los reportes y de la sincronización.
+El script obtiene la tarea y el grupo (G, TA o DT) de ese marcador. Como parte de G-01 se verificó el registro de las tareas y se probaron los historiales de devolución y bloqueo. Para revisar los códigos y grupos, se consultan `metricas.csv` y `resumen.json`. Las incidencias etiquetadas `pswe07:prueba` se excluyen de los reportes y de la sincronización.
 
 En la incidencia, añadir la etiqueta de la etapa correspondiente desde Labels:
 
@@ -508,7 +508,7 @@ python3 -m unittest test_metricas -v
 GitHub conserva los cambios de etiquetas en el historial. Si se añade una etapa por error, retirar la etiqueta no anula ese registro. Para corregirlo:
 
 1. Buscar el ID del evento en `eventos.json` y explicar el error en la incidencia, con su evidencia.
-2. Alexander añadirá el ID y el motivo a la variable de Actions `PSWE07_EXCLUDED_EVENTS`, conservando las entradas existentes.
+2. Añadir el ID y el motivo a la variable de Actions `PSWE07_EXCLUDED_EVENTS`, conservando las entradas existentes. Alexander es responsable de este ajuste.
 3. Ejecutar Run workflow y comprobar el reporte y el tablero.
 
 La variable usa este formato, con el ID real del evento:
@@ -519,19 +519,19 @@ La variable usa este formato, con el ID real del evento:
 }
 ```
 
-El evento y su motivo seguirán en el reporte, pero quedarán fuera del cálculo y de la sincronización. La variable es opcional y solo se utiliza para corregir errores de registro.
+El reporte conserva el evento y su motivo. El cálculo y la sincronización excluyen el evento. La variable es opcional y solo se utiliza para corregir errores de registro.
 
-Si `revision:iniciada` se añade antes de entrar a Revisión, el reporte mostrará un aviso y dejará la espera sin calcular. La espera pendiente termina al entregar la tarea. Si una incidencia falta en el proyecto, el script procesa las demás y al final informa el error; la ejecución queda marcada como fallida.
+Si `revision:iniciada` se añade antes de entrar a Revisión, el reporte avisa y deja la espera sin calcular. La entrega de la tarea termina el cómputo de la espera. Si una incidencia falta en el proyecto, el script procesa las demás e informa el error al final. La ejecución queda marcada como fallida.
 
 ### A.5. Registro del esfuerzo real
 
-Cada integrante mantendrá un comentario en la incidencia por el rol que tenga asignado en esa tarea: responsable, revisor o validador. Creará el comentario al terminar su primera sesión y lo editará al finalizar las siguientes, incluidas las correcciones. La primera línea tendrá este formato:
+Cada integrante mantiene un comentario por el rol que tiene asignado en la tarea. Lo crea al terminar la primera sesión y lo actualiza al finalizar las siguientes, incluidas las correcciones. La primera línea usa este formato.
 
 ```text
 usuario: rol: minutos
 ```
 
-Los minutos corresponden al total acumulado de esa persona en ese rol. Debajo se añadirá una línea por sesión con la fecha, la actividad y los minutos de trabajo. Ejemplo ficticio:
+Los minutos corresponden al total acumulado de esa persona en ese rol. Debajo se añade una línea por sesión con la fecha, la actividad y los minutos de trabajo. El siguiente ejemplo usa datos ficticios.
 
 ```text
 agvor: responsable: 90
@@ -540,19 +540,19 @@ agvor: responsable: 90
 18/10/2026 — Correcciones del documento — 30 min
 ```
 
-El revisor y el validador usarán el mismo formato en sus comentarios, con su usuario y rol. Cada persona comprobará que el total de la primera línea coincida con sus sesiones antes de pasar el trabajo al siguiente rol. Si retoma una tarea, actualizará el mismo comentario.
+El revisor y el validador usan el mismo formato, con su usuario y rol. Cada persona comprueba que el total de la primera línea coincide con sus sesiones antes del traspaso. Si retoma una tarea, actualiza el mismo comentario.
 
-Se registrará el tiempo dedicado a preparar, implementar, probar, documentar, revisar o validar la tarea. Las esperas entre etapas quedan fuera de este registro. Los tiempos estimados de memoria se identificarán como estimaciones retrospectivas. Si falta el dato de algún integrante, quedará pendiente.
+Se registra el tiempo dedicado a preparar, implementar, probar, documentar, revisar o validar la tarea. Las esperas entre etapas quedan fuera de este registro. Los tiempos estimados de memoria se identifican como estimaciones retrospectivas. La ausencia de un dato se indica en el registro.
 
-Juan Ignacio revisará los comentarios durante el seguimiento semanal y antes de cerrar la tarea. Sumará los tres totales y dividirá entre 60 para actualizar manualmente Esfuerzo real en Projects. Por ejemplo, 90 minutos de ejecución, 30 de revisión y 30 de validación equivalen a 2,5 horas-persona. Al editar un comentario, el campo del proyecto debe actualizarse en la siguiente revisión del esfuerzo.
+Juan Ignacio tiene a cargo la revisión de los comentarios durante el seguimiento semanal y antes del cierre de cada tarea. Para actualizar Esfuerzo real en Projects, se suman los tres totales y se dividen entre 60. Por ejemplo, 90 minutos de ejecución, 30 de revisión y 30 de validación equivalen a 2,5 horas-persona. El campo se actualiza tras revisar los comentarios editados.
 
-Este registro permite comparar el esfuerzo previsto con el trabajado, calcular el costo académico a ₡5.000 por hora-persona y ajustar el presupuesto pendiente. Las tres métricas del proceso se calculan con el historial de etiquetas, por separado de las horas trabajadas. Los PR y sus revisiones documentan el trabajo anterior al uso de etiquetas.
+Este registro permite comparar el esfuerzo planificado con el registrado y calcular el costo académico a ₡5.000 por hora-persona. Las métricas del proceso se calculan con el historial de etiquetas. Los PR y sus revisiones documentan el trabajo anterior al uso de etiquetas.
 
 
 
 ## Anexo B. Distribución del esfuerzo por tarea
 
-Las horas corresponden a los roles asignados en las tablas 1 a 3; su suma es el esfuerzo Plan de la tabla 11. El esfuerzo del responsable incluye implementación, pruebas, documentación y coordinación; el del revisor y el del validador incluyen sus comprobaciones y seguimiento. En las tareas que abarcan dos semanas, el signo + separa las horas de la primera y la segunda semana de su ventana. Esta distribución inicial se ajustará con las horas reales.
+Las horas corresponden a los roles asignados en las tablas 1 a 3. Su suma es el esfuerzo Plan de la tabla 11. El esfuerzo del responsable incluye implementación, pruebas, documentación y coordinación. El del revisor y el del validador incluye sus comprobaciones y seguimiento. En las tareas que abarcan dos semanas, el signo + separa las horas de cada semana. La sección 9.4 compara el plan con las horas registradas.
 
 *Tabla 15. Esfuerzo previsto por rol, en horas-persona.*
 
