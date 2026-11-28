@@ -274,7 +274,7 @@ La arquitectura se presenta en tres niveles C4: contexto, contenedores y compone
 
 Fuentes editables de [contexto](../entregable01/arquitectura-c4-contexto.mmd), [contenedores](arquitectura-c4-contenedores.mmd), [componentes de miembros](../entregable02/arquitectura-c4-componentes.mmd) y [componentes de mensajes](arquitectura-c4-componentes.mmd).
 
-![C4 de contexto actualizado](../entregable01/arquitectura-c4-contexto.png)
+![C4 de contexto de Mattermost](../entregable01/arquitectura-c4-contexto.png)
 
 *Figura 3. C4, nivel 1: contexto de Mattermost y sus usuarios.*
 
@@ -292,7 +292,7 @@ Durante la ejecución se abordaron estas dificultades:
 
 *Figura 4. C4, nivel 2. Contenedores que participan en la consulta de miembros y en los mensajes.*
 
-El cambio se concentra en la aplicación web: añade etiquetas y combina el filtro con la búsqueda y la paginación. Reutiliza la API REST del servidor Go, que verifica los permisos y consulta las membresías en PostgreSQL. Ambos incrementos reutilizan el servidor y el esquema de datos existentes.
+La figura 4 amplía la vista del segundo avance para incluir la publicación y la lectura de mensajes. Ambas mejoras se implementaron en la aplicación web y reutilizan la API REST de Go y PostgreSQL. La validación de permisos y la persistencia siguen a cargo del servidor y la base de datos existentes.
 
 `TeamMembersModal` abre `MemberListTeam`, que coordina la consulta, el filtro y las etiquetas de rol. `SearchableUserList` y sus filas presentan el resultado. Las acciones y el estado Redux, junto con `Client4`, permiten reutilizar las consultas existentes al servidor. El menú de gestión sigue disponible según los permisos del usuario.
 
@@ -300,7 +300,7 @@ El cambio se concentra en la aplicación web: añade etiquetas y combina el filt
 
 *Figura 5. C4, nivel 3. Componentes web para representar las secciones desplegables.*
 
-El incremento 2 usa el recorrido compartido de `PostMarkdown`. El formateador detecta secciones válidas y procesa el resumen y el cuerpo como Markdown sanitizado. El conversor crea `DetailsSection`, que abre y cierra la sección con clic o teclado. En la base, las etiquetas aparecían como texto. Con la mejora se muestra un resumen desplegable cerrado por defecto o abierto desde el inicio con `<details open>`. [Evidencia base](https://github.com/agvor/mattermost/blob/57e05f427e/pswe-07-grupo01/evidencia-base/issue-38480/README.md).
+La figura 5 muestra lo incorporado desde el segundo avance. DT-02 añadió la detección de secciones en el formateador Markdown y el componente `DetailsSection`, que el conversor crea a partir de los marcadores del resumen y el cuerpo. DT-03 comprobó y ajustó este recorrido compartido por `PostMarkdown` a través de `Markdown` en vista previa, publicación y edición. El resumen se abre con clic o teclado y la variante `<details open>` inicia abierta. [Evidencia base](https://github.com/agvor/mattermost/blob/57e05f427e/pswe-07-grupo01/evidencia-base/issue-38480/README.md) · [Implementación DT-02](https://github.com/agvor/mattermost/pull/28) · [Integración DT-03](https://github.com/agvor/mattermost/pull/29).
 
 DT-04 se validó el 28 de noviembre en `57e05f427ea81eecea83093b3dbcd8e4e85d0c6c`. Pasaron 10 pruebas de Playwright en Chromium (7 funcionales y 3 de preparación) y 384 pruebas de regresión en 12 suites. La validación integrada comprobó vista previa, publicación, edición, foco y teclado, el árbol de accesibilidad de Chromium y el estado inicial independiente para otro lector. [Código entregado](https://github.com/agvor/mattermost/tree/57e05f427ea81eecea83093b3dbcd8e4e85d0c6c) · [Validación y captura](https://github.com/agvor/mattermost/issues/17#issuecomment-7244387287) · [Pruebas y limitaciones](DT-04/README.md).
 
