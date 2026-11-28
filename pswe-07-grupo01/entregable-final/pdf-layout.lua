@@ -1,27 +1,76 @@
--- Ajustes de las tablas y figuras para la exportación a PDF.
-local table_widths = {
-  ['Tarea'] = {0.11, 0.14, 0.10, 0.10, 0.55},
-  ['Métrica'] = {0.36, 0.19, 0.225, 0.225},
-  ['Riesgo'] = {0.27, 0.16, 0.43, 0.14},
-  ['Grupo'] = {0.30, 0.26, 0.44},
-  ['Integrante'] = {0.24, 0.16, 0.60}
-}
+-- Ajustes exclusivos de la exportación LaTeX/PDF; el Markdown conserva Mermaid.
+local directory = pandoc.path.directory(PANDOC_SCRIPT_FILE)
+local diagram_number = 0
+
+function CodeBlock(block)
+  if not FORMAT:match('latex') or not block.classes:includes('mermaid') then
+    return nil
+  end
+  diagram_number = diagram_number + 1
+  local target = pandoc.path.join({directory, 'diagramas', 'diagrama-' .. diagram_number .. '.png'})
+  pandoc.pipe('python3', {
+    pandoc.path.join({directory, 'render-diagramas.py'}), target
+  }, block.text)
+  return pandoc.Para({pandoc.Image({}, target, '', {width = '100%'})})
+end
 
 function Table(tbl)
-  local first = pandoc.utils.stringify(tbl.head.rows[1].cells[1].contents)
-  local widths = table_widths[first]
+  if not FORMAT:match('latex') then return nil end
+  local header = tbl.head.rows[1]
+  local first = header and pandoc.utils.stringify(header.cells[1].contents) or ''
+  local widths
+  if first == 'ID' then
+    widths = {0.08, 0.46, 0.13, 0.11, 0.12, 0.10}
+  elseif first == 'Tarea' then
+    widths = {0.14, 0.05, 0.05, 0.05, 0.07, 0.10, 0.54}
+  elseif first == 'Estado' then
+    widths = {0.18, 0.24, 0.58}
+  elseif first == 'Tipo de cambio' then
+    widths = {0.24, 0.76}
+  elseif first == 'Periodo de 2026' then
+    widths = {0.30, 0.70}
+  elseif first == 'Semana de 2026' then
+    widths = {0.44, 0.14, 0.14, 0.16, 0.12}
+  elseif first == 'Código' then
+    widths = {0.22, 0.26, 0.26, 0.26}
+  elseif first == 'Métrica' then
+    widths = {0.23, 0.54, 0.23}
+  elseif first == 'ID y riesgo' then
+    widths = {0.25, 0.18, 0.44, 0.13}
+  elseif first == 'Riesgo' then
+    widths = {0.08, 0.40, 0.52}
+  elseif first == 'Recurso' then
+    widths = {0.30, 0.17, 0.53}
+  elseif first == 'Componente' then
+    widths = {0.56, 0.20, 0.24}
+  elseif first == 'Integrante' then
+    widths = {0.52, 0.18, 0.30}
+  end
   for i, col in ipairs(tbl.colspecs) do
-    col[2] = widths and #widths == #tbl.colspecs and widths[i] or (1 / #tbl.colspecs)
+    col[1] = 'AlignLeft'
+    col[2] = widths and widths[i] or (1 / #tbl.colspecs)
   end
   return {
-    pandoc.RawBlock('latex', '\\begingroup\\small\\setlength{\\tabcolsep}{4pt}\\raggedright'),
+    pandoc.RawBlock('latex', '\\begingroup\\small\\setlength{\\tabcolsep}{3pt}\\raggedright'),
     tbl,
     pandoc.RawBlock('latex', '\\endgroup')
   }
 end
 
+-- Permitir saltos visuales en el SHA sin alterar su contenido.
+function Code(code)
+  if FORMAT:match('latex') and #code.text == 40 and code.text:match('^%x+$') then
+    local chunks = {}
+    for i = 1, #code.text, 8 do
+      chunks[#chunks + 1] = code.text:sub(i, i + 7)
+    end
+    return pandoc.RawInline('latex', '\\texttt{' .. table.concat(chunks, '\\allowbreak{}') .. '}')
+  end
+end
+
+-- Reservar espacio para el título y el comienzo de cada tabla.
 function Para(paragraph)
-  if pandoc.utils.stringify(paragraph):match('^Tabla %d+%.') then
+  if FORMAT:match('latex') and pandoc.utils.stringify(paragraph):match('^Tabla %d+%.') then
     return {
       pandoc.RawBlock('latex', '\\Needspace{7\\baselineskip}'),
       paragraph,
@@ -30,22 +79,18 @@ function Para(paragraph)
   end
 end
 
-function Header(header)
-  if pandoc.utils.stringify(header):match('^2%.2%.') then
-    return {pandoc.RawBlock('latex', '\\Needspace{13\\baselineskip}'), header}
-  end
-end
-
--- Los recortes C4 eliminan el margen de los PNG exportados por Mermaid.
-local image_options = {
-  ['02-miembro-filtro-admins.png'] = 'height=0.24\\textheight',
-  ['02-preview-details.png'] = 'width=0.84\\linewidth',
-  ['validacion-integrada.png'] = 'width=0.84\\linewidth',
-  ['arquitectura-c4-contenedores.png'] = 'height=0.34\\textheight,trim=45bp 190bp 218bp 375bp,clip',
-  ['arquitectura-c4-componentes.png'] = 'height=0.34\\textheight,trim=65bp 215bp 244bp 430bp,clip'
+-- Encuadre de los PNG actuales, en puntos de su tamaño original (izq., abajo,
+-- der., arriba). El PDF recorta los márgenes de los C4; el pie conserva el nivel, el nombre y el alcance de cada vista.
+-- Las imágenes y las fuentes Mermaid originales permanecen completas.
+local c4_frames = {
+  ['arquitectura-c4-contexto.png'] = {trim = '186bp 249bp 295bp 896bp', height = '0.34', width = '0.80'},
+  ['arquitectura-c4-contenedores.png'] = {trim = '45bp 190bp 218bp 375bp', height = '0.36', width = '0.84'},
+  ['arquitectura-c4-componentes.png'] = {trim = '65bp 215bp 244bp 430bp', height = '0.34', width = '0.84'}
 }
 
+-- Mantener cada diagrama junto con su pie, sin reservar una altura fija.
 function Blocks(blocks)
+  if not FORMAT:match('latex') then return nil end
   local result = pandoc.List()
   local i = 1
   while i <= #blocks do
@@ -54,12 +99,19 @@ function Blocks(blocks)
         and following and following.t == 'Para'
         and pandoc.utils.stringify(following):match('^Figura %d+%.') then
       local source = current.content[1].src
-      local size = image_options[pandoc.path.filename(source)] or 'width=\\linewidth'
-      local latex_image = '\\includegraphics[' .. size .. ',keepaspectratio]{\\detokenize{' .. source .. '}}\\par'
-      result:insert(pandoc.RawBlock('latex', '\\par\\addvspace{0.5\\baselineskip}\\noindent\\begin{minipage}{\\linewidth}\\centering'))
+      local frame = c4_frames[pandoc.path.filename(source)]
+      local caption = pandoc.utils.stringify(following)
+      local height = frame and frame.height or (caption:match('^Figura 1%.') and '0.32' or '0.48')
+      local width = frame and frame.width or '1'
+      local options = 'width=' .. width .. '\\linewidth,height=' .. height .. '\\textheight,keepaspectratio'
+      if frame then options = options .. ',trim=' .. frame.trim .. ',clip' end
+      local latex_image = '\\includegraphics[' .. options .. ']{\\detokenize{' .. source .. '}}\\par'
+      local opening = '\\par\\addvspace{0.5\\baselineskip}\\noindent\\begin{minipage}{\\linewidth}\\centering'
+      local closing = '\\end{minipage}\\par\\addvspace{0.5\\baselineskip}'
+      result:insert(pandoc.RawBlock('latex', opening))
       result:insert(pandoc.RawBlock('latex', latex_image))
       result:insert(following)
-      result:insert(pandoc.RawBlock('latex', '\\end{minipage}\\par\\addvspace{0.5\\baselineskip}'))
+      result:insert(pandoc.RawBlock('latex', closing))
       i = i + 2
     else
       result:insert(current)
@@ -70,8 +122,10 @@ function Blocks(blocks)
 end
 
 function Meta(meta)
-  meta['header-includes'] = pandoc.MetaBlocks({
-    pandoc.RawBlock('latex', '\\usepackage{needspace}\n\\usepackage{graphicx}\n\\setlength{\\parskip}{4pt plus 1pt minus 1pt}')
-  })
+  if FORMAT:match('latex') then
+    local includes = meta['header-includes'] or pandoc.MetaList({})
+    includes:insert(pandoc.MetaBlocks({pandoc.RawBlock('latex', '\\usepackage{needspace}\n\\usepackage{graphicx}\n\\setlength{\\parskip}{4pt plus 1pt minus 1pt}')}))
+    meta['header-includes'] = includes
+  end
   return meta
 end
