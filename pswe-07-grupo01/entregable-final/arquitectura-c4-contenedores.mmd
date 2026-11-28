@@ -1,20 +1,19 @@
-%%{init: {"c4": {"width": 150, "c4ShapeMargin": 30, "c4ShapePadding": 8, "diagramMarginX": 10, "diagramMarginY": 10, "messageFontSize": 11}}}%%
+%%{init: {"c4": {"width": 150, "c4ShapeMargin": 42, "c4ShapePadding": 8, "diagramMarginX": 10, "diagramMarginY": 10, "messageFontSize": 11, "container_bg_color": "#27699f"}}}%%
 C4Container
-    title C4 - Nivel 2: Contenedores de Mattermost
 
     Person(user, "Usuario web", "Miembro, Team Admin o System Admin.")
 
     System_Boundary(mattermost, "Mattermost") {
-        Container(web, "Aplicación web", "React y TypeScript", "Presenta miembros, etiquetas de rol, búsqueda y filtro de administradores.")
-        Container(api, "Servidor Mattermost", "Go - API REST", "Autentica, verifica permisos y consulta miembros y roles por equipo.")
-        ContainerDb(db, "Base de datos", "PostgreSQL", "Almacena usuarios, equipos y membresías con sus roles.")
+        Container(web, "Aplicación web", "React y TypeScript", "Filtra administradores y representa secciones desplegables en los mensajes.")
+        Container(api, "Servidor Mattermost", "Go - API REST", "Verifica permisos y gestiona membresías y mensajes.")
+        ContainerDb(db, "Base de datos", "PostgreSQL", "Almacena usuarios, equipos, membresías y mensajes.")
     }
 
-    Rel(user, web, "Consulta miembros<br/>y administradores")
-    Rel(web, api, "Consulta<br/>miembros", "HTTP/JSON")
-    Rel(api, db, "Consulta<br/>datos del<br/>equipo", "SQL")
+    Rel(user, web, "Consulta miembros<br/>y usa mensajes")
+    Rel(web, api, "HTTP/JSON")
+    Rel(api, db, "SQL")
 
     UpdateRelStyle(user, web, $offsetX="10", $offsetY="-40")
-    UpdateRelStyle(web, api, $offsetX="-25", $offsetY="-30")
-    UpdateRelStyle(api, db, $offsetX="-25", $offsetY="-35")
+    UpdateRelStyle(web, api, $offsetX="-37", $offsetY="-21")
+    UpdateRelStyle(api, db, $offsetX="-11", $offsetY="-21")
     UpdateLayoutConfig($c4ShapeInRow="3", $c4BoundaryInRow="1")
