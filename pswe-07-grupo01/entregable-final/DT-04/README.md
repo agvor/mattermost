@@ -3,17 +3,25 @@
 Incremento validado: secciones colapsables `<details>`/`<summary>` en mensajes (DT-01 a DT-03).
 Línea base (antes): [`evidencia-base/issue-38480`](../../evidencia-base/issue-38480/README.md).
 
+DT-04 se validó y entregó el 28 de noviembre de 2026 sobre `master`, en el commit `57e05f427ea81eecea83093b3dbcd8e4e85d0c6c`. La validación de la versión integrada reprodujo la vista previa, la publicación y la edición, el clic y el teclado, el foco visible y los estados en el árbol de accesibilidad de Chromium. Una segunda cuenta vio la sección cerrada aunque el autor la había abierto. [Registro de validación en #17](https://github.com/agvor/mattermost/issues/17#issuecomment-7244387287).
+
+![Vista del lector con una sección cerrada y otra abierta](validacion-integrada.png)
+
 ## 1. Prueba E2E automatizada
 
-Archivo: `e2e-tests/playwright/specs/functional/channels/messaging/collapsible_sections.spec.ts`
+Archivo: [`collapsible_sections.spec.ts`](../../../e2e-tests/playwright/specs/functional/channels/messaging/collapsible_sections.spec.ts)
 (Playwright, Chromium, servidor local de desarrollo).
 
 Ejecución:
 
 ```bash
 cd e2e-tests/playwright
-export PW_BASE_URL=http://localhost:8065 PW_ADMIN_USERNAME=sysadmin PW_ADMIN_PASSWORD=<contraseña local>
+export PW_BASE_URL=http://localhost:8065 PW_ADMIN_USERNAME=sysadmin
+read -rsp 'Contraseña del administrador local: ' PW_ADMIN_PASSWORD
+printf '\n'
+export PW_ADMIN_PASSWORD
 npm run test -- collapsible_sections --project=chrome
+unset PW_ADMIN_PASSWORD
 ```
 
 Resultado: 10 pruebas pasaron, 0 fallaron (3 de preparación del servidor y 7 de secciones colapsables).
@@ -57,6 +65,6 @@ Resultado: 12 suites y 384 tests pasaron, 0 fallaron (8 snapshots).
 ## 4. Alcance y límites
 
 - La E2E corre solo en Chromium y contra un servidor local de desarrollo; no se probó en Firefox ni Safari.
-- No cubre el anuncio del lector de pantalla (CA-DT-10), el resaltado de código dentro del cuerpo (CA-DT-04) ni menciones, emojis y enlaces (CA-DT-07). Esos casos quedan en pruebas unitarias o validación manual.
+- La comprobación de accesibilidad incluyó teclado, foco y el árbol de Chromium. El anuncio con un lector de pantalla quedó fuera del recorrido. El resaltado de código y el formato de menciones, emojis y enlaces se revisaron fuera de la E2E.
 - Los casos N1 (anidada) y N6 (HTML dentro del cuerpo) no se automatizaron porque DT-01 no fija con exactitud el resultado visible.
 - La prueba se escribió con apoyo de IA (Claude) y la revisó el equipo.
