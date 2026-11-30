@@ -1,0 +1,18 @@
+%%{init: {"c4": {"width": 170, "c4ShapeMargin": 36, "c4ShapePadding": 8, "diagramMarginX": 10, "diagramMarginY": 10, "messageFontSize": 11, "component_bg_color": "#27699f"}}}%%
+C4Component
+
+    Container_Boundary(web, "Aplicación web") {
+        Component(post, "PostMarkdown", "React", "Comparte el recorrido de vista previa, mensaje publicado y edición.")
+        Component(format, "Formato Markdown", "formatText y Markdown.format", "Detecta secciones válidas y formatea el resumen y el cuerpo con el analizador existente.")
+        Component(convert, "Conversión a componentes", "messageHtmlToComponent", "Convierte los marcadores de sección en componentes React.")
+        Component(details, "DetailsSection", "React", "Presenta el resumen y el cuerpo. Controla la apertura con clic o teclado.")
+    }
+
+    Rel(post, format, "Formatea")
+    Rel(post, convert, "Pasa el HTML")
+    Rel(convert, details, "Crea")
+
+    UpdateRelStyle(post, format, $offsetX="-29", $offsetY="-20")
+    UpdateRelStyle(post, convert, $offsetX="10", $offsetY="-20")
+    UpdateRelStyle(convert, details, $offsetX="-14", $offsetY="-20")
+    UpdateLayoutConfig($c4ShapeInRow="2", $c4BoundaryInRow="1")
