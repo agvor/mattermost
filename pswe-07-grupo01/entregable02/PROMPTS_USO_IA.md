@@ -1,8 +1,110 @@
-# Registro de prompts de apoyo: Entregable 2
+# Registro de prompts de apoyo del proyecto
 
-Este archivo reúne versiones generales y representativas de consultas de apoyo utilizadas durante la preparación del entregable 2. Los prompts están normalizados para permitir su reutilización; no son una transcripción exhaustiva de la conversación ni un registro de autoría de los artefactos. El equipo es responsable de las decisiones, la revisión y la validación del trabajo.
+Este registro reúne las consultas representativas de los dos avances y de la entrega final. Los prompts se normalizaron para permitir su reutilización. El equipo conservó la responsabilidad de revisar y validar los resultados.
 
-## 1. Revisar la planificación del segundo avance
+## Entregable 1
+
+### 1. Evaluar si un issue es apto para el proyecto
+
+```text
+Analice el issue de software disponible en:
+
+<URL_DEL_ISSUE>
+
+Considere en su totalidad la consigna del proyecto ubicada en:
+
+<RUTA_AL_PDF_DEL_PROYECTO>
+
+Determine si el issue tiene un alcance apropiado para un proyecto de maestría
+del curso Procesos de Ingeniería de Software. Evalúe, como mínimo:
+
+- alineación con los objetivos y entregables del curso;
+- tamaño y viabilidad para un equipo de tres personas;
+- complejidad técnica y partes del sistema potencialmente afectadas;
+- oportunidades para aplicar planificación, estimación, gestión de riesgos,
+  requisitos, diseño, pruebas, control de versiones, CI/CD y mejora continua;
+- riesgos, dependencias e incertidumbres;
+- evidencia que debería capturarse antes y después del cambio;
+- alcance recomendado y exclusiones explícitas.
+
+No implemente la solución. Concluya con uno de estos dictámenes: apto, apto con
+ajustes de alcance o no apto, y justifique la decisión con referencias concretas
+al issue y a la consigna.
+```
+
+### 2. Revisar coherencia del plan y del documento
+
+```text
+Revise <RUTA_ENTREGABLE_UNIFICADO> contra la consigna del proyecto y el calendario
+oficial del curso. Actúe como revisor académico de una maestría en ingeniería de
+software.
+
+Compruebe que:
+
+- los hitos coincidan con los avances de las semanas 6 y 11 y la entrega final de
+  la semana 14;
+- cada actividad tenga un responsable identificable y un revisor diferente;
+- exista trazabilidad entre issues, incrementos, criterios, tareas, pruebas y
+  evidencia;
+- las métricas tengan definición, fuente y meta inicial;
+- el diagrama C4 sea realmente de nivel contexto y no incluya componentes internos;
+- las afirmaciones estén respaldadas y no se presenten supuestos como resultados.
+
+Devuelva primero los hallazgos ordenados por impacto y después una propuesta de
+redacción mínima para corregirlos. Mantenga el documento claro, conciso y dentro
+del límite de extensión indicado por la consigna.
+```
+
+### 3. Preparar un ambiente de desarrollo reproducible
+
+```text
+Prepare una guía reproducible para configurar y ejecutar el repositorio ubicado en
+<RUTA_AL_REPOSITORIO>. Use como referencia la guía oficial de desarrollo de
+Mattermost y verifique en el repositorio las versiones requeridas de Go, Node.js y
+demás herramientas antes de recomendar comandos.
+
+El ambiente objetivo es Windows con WSL2, Ubuntu, VS Code conectado a WSL y Docker
+Engine ejecutándose dentro de Linux. No use Docker Desktop. Para instalar Docker,
+remita a la documentación oficial de Ubuntu e incluya la posinstalación necesaria
+para que el usuario Linux pueda ejecutar Docker sin sudo, explicando el riesgo del
+grupo docker.
+
+La guía debe cubrir:
+
+- requisitos y validaciones previas;
+- clonación del fork y fijación del commit base;
+- instalación y comprobación de versiones;
+- puertos o servicios locales que puedan generar conflictos;
+- build separado del frontend y del servidor;
+- inicio, comprobación y detención del ambiente;
+- resultado esperado de cada etapa;
+- solución de los errores más probables.
+
+No suponga que un comando funcionó: distinga instrucciones de resultados verificados.
+Mantenga actualizado un archivo Markdown que pueda seguir otra persona del equipo
+desde una máquina nueva.
+```
+
+### 4. Proponer casos de prueba para los criterios de aceptación
+
+```text
+Revise los criterios de aceptación definidos en <RUTA_ENTREGABLE> para los issues
+#37406 y #38480. Proponga casos de prueba positivos, negativos y de regresión que
+puedan ejecutarse sobre Mattermost web.
+
+Incluya permisos por rol, búsqueda, paginación, estados vacíos, vista previa,
+publicación, edición, teclado y foco. Para la sintaxis desplegable, agregue entradas
+incompletas y casos maliciosos relacionados con XSS. Relacione cada prueba con un
+criterio de aceptación y describa el resultado observable esperado.
+
+No genere ni modifique código. Trate los casos como propuestas que deben revisarse
+contra el comportamiento actual, las prácticas de OWASP y las pruebas existentes
+del repositorio antes de incorporarlos.
+```
+
+## Entregable 2
+
+### 1. Revisar la planificación del segundo avance
 
 ```text
 Revise el plan descrito en <RUTA_PLAN_DEL_PROYECTO> considerando la consigna
@@ -21,7 +123,7 @@ no corresponda desarrollarlos. Distinga trabajo previsto de resultados
 respaldados por evidencia.
 ```
 
-## 2. Evaluar la descomposición de una mejora en tareas
+### 2. Evaluar la descomposición de una mejora en tareas
 
 ```text
 Considere la mejora <DESCRIPCION_O_URL_DEL_ISSUE>, sus criterios de aceptación
@@ -39,7 +141,7 @@ Relacione las recomendaciones con los criterios de aceptación y señale
 las decisiones que requieran análisis técnico adicional del equipo.
 ```
 
-## 3. Revisar el flujo de seguimiento y medición
+### 3. Revisar el flujo de seguimiento y medición
 
 ```text
 Revise el flujo de trabajo descrito en <RUTA_PROCESO> para un equipo que
@@ -60,7 +162,7 @@ duplicaciones. No suponga que mover una tarjeta demuestra aceptación
 funcional ni que el tiempo transcurrido equivale al esfuerzo trabajado.
 ```
 
-## 4. Contrastar la estrategia de integración y entrega
+### 4. Contrastar la estrategia de integración y entrega
 
 ```text
 Revise la estrategia de ramas y CI/CD de <RUTA_PROCESO> contra los workflows
@@ -82,7 +184,7 @@ del proyecto y la documentación oficial, sin dar por ejecutados los
 controles todavía pendientes.
 ```
 
-## 5. Generar y revisar el PDF a partir de Markdown
+### 5. Generar y revisar el PDF a partir de Markdown
 
 ```text
 Genere un PDF a partir de <RUTA_DOCUMENTO_MARKDOWN> utilizando Pandoc
@@ -127,7 +229,7 @@ uso y las limitaciones. Distinga el Markdown y los scripts editables de
 los PNG y el PDF generados.
 ```
 
-## 6. Representar la planificación mediante un Gantt definido por código
+### 6. Representar la planificación mediante un Gantt definido por código
 
 ```text
 Sustituya el diagrama de dependencias del calendario de <RUTA_ENTREGABLE>
@@ -155,7 +257,7 @@ y regenerar la imagen. Compruebe que fechas, responsables y esfuerzo
 coincidan con las tablas y que el gráfico sea legible en el PDF.
 ```
 
-## 7. Redondear el esfuerzo planificado a intervalos de media hora
+### 7. Redondear el esfuerzo planificado a intervalos de media hora
 
 ```text
 Actualice <RUTA_ENTREGABLE> y <RUTA_FUENTE_GANTT> para utilizar horas-persona
@@ -174,7 +276,7 @@ regenere la imagen y el PDF y compruebe la coherencia de los cálculos.
 ```
 
 
-## 8. Ajustar identificación, esfuerzo y alcance de CI
+### 8. Ajustar identificación, esfuerzo y alcance de CI
 
 ```text
 Corrija el anexo de métricas para documentar el marcador de tarea que
@@ -188,7 +290,7 @@ Mantenga las cosas simples y realistas, conserve el alcance funcional
 y no presente estimaciones o acuerdos pendientes como hechos ejecutados.
 ```
 
-## 9. Revisar una tarea como revisor
+### 9. Revisar una tarea como revisor
 
 ```text
 Revise <RUTA_DEL_ENTREGABLE> y los artefactos de <TAREA> como revisor del
@@ -203,7 +305,7 @@ no modifique etiquetas, estados ni incidencias.
 ```
 
 
-## 10. Revisar las tareas y preparar una definición
+### 10. Revisar las tareas y preparar una definición
 
 ```text
 Revise el estado de las tareas de <REPOSITORIO> asignadas a <USUARIO> según
@@ -219,7 +321,7 @@ Deje como decisiones abiertas lo que corresponde a otras tareas y mantenga
 la redacción simple.
 ```
 
-## TA-03: preparar datos representativos
+### TA-03: preparar datos representativos
 
 ```text
 Prepare un script para completar el equipo local hasta 60 miembros con la
@@ -229,7 +331,7 @@ y roles originales, evite duplicados al repetir, guarde las contraseñas fuera
 de Git y explique cómo ejecutarlo y utilizar los datos en las capturas.
 ```
 
-## DT-01: definir la sintaxis y los casos de aceptación
+### DT-01: definir la sintaxis y los casos de aceptación
 
 ```text
 Para <TAREA>, localice el analizador y los renderizadores de mensajes y las
@@ -241,7 +343,7 @@ como decisiones abiertas lo que corresponde a otras tareas y mantenga la
 redacción simple, con el mismo formato de <DEFINICION_ANTERIOR>.
 ```
 
-## DT-02: implementar la sección desplegable
+### DT-02: implementar la sección desplegable
 
 ```text
 Para <TAREA>, implemente la sintaxis acordada en <DEFINICION> sin modificar
@@ -253,7 +355,7 @@ por teclado. Escriba pruebas para cada ejemplo y caso de aceptación de la
 definición y ejecute las pruebas existentes de Markdown y formato.
 ```
 
-## DT-03: integrar los recorridos del mensaje
+### DT-03: integrar los recorridos del mensaje
 
 ```text
 Para <TAREA>, revise la sección desplegable de <TAREA_ANTERIOR> en la vista
@@ -263,3 +365,11 @@ Corrija solo lo necesario y escriba pruebas de consistencia entre las tres
 vistas y de regresión de los mensajes sin sección, comparando con la salida
 anterior. Compruebe que cada prueba falla sin la corrección.
 ```
+
+## Entrega final
+
+### Claude · DT-04
+
+Se usó como apoyo para preparar las pruebas de Playwright y organizar la evidencia. El responsable ejecutó las pruebas y documentó sus resultados. El revisor reprodujo la E2E y la regresión, y el validador comprobó el commit integrado. [PR #30](https://github.com/agvor/mattermost/pull/30) · [Validación en #17](https://github.com/agvor/mattermost/issues/17#issuecomment-7244387287).
+
+> A partir de los criterios de DT-01, prepara una prueba E2E de la sección desplegable en Chromium. Cubre la vista previa, la publicación, la edición, el teclado y las entradas inválidas. Resume lo comprobado, el resultado de la regresión y las limitaciones a partir de los resultados ejecutados.
